@@ -1,6 +1,6 @@
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 
-// The title scene: each layer drifts by the scroll scale it has in the game's own art
+// Parallax title layers matching in-game scroll depth
 const scene = document.getElementById('scene');
 const layers = [...scene.querySelectorAll('.layers img')];
 let aim = 0, x = 0, visible = true, running = false;
@@ -21,7 +21,7 @@ addEventListener('pointermove', e => { aim = e.clientX / innerWidth * 2 - 1; }, 
 new IntersectionObserver(([e]) => { visible = e.isIntersecting; wake(); }).observe(scene);
 calm.addEventListener('change', () => { layers.forEach(i => i.style.transform = ''); wake(); });
 
-// The Tactical Reload with the game's current numbers: 1.8 s, window opens halfway, stays open 0.3 s
+// Tactical reload timing (ms): 1.8s total, active window 0.9s–1.2s
 const LENGTH = 1800, OPEN = 900, CLOSE = 1200;
 const fire = document.getElementById('fire'), fill = document.getElementById('fill');
 const bar = fill.parentElement, verdict = document.getElementById('verdict');
@@ -31,8 +31,7 @@ function tick(now) {
   const end = tried === 'hit' ? CLOSE : LENGTH;
   if (t >= end) {
     fill.style.transform = 'scaleX(1)';
-    verdict.textContent = tried === 'hit' ? 'Loaded early. You can move again.'
-      : tried === 'miss' ? 'Loaded, the slow way.' : 'Loaded. You never tried for the window.';
+    verdict.textContent = tried === 'hit' ? 'Ready.' : 'Reloaded.';
     fire.textContent = 'Reload';
     start = 0;
     return;
@@ -46,13 +45,13 @@ function press() {
   const now = performance.now();
   if (!start) {
     start = now; tried = null; bar.className = 'bar';
-    fire.textContent = 'Fire'; verdict.textContent = 'Reloading. You can’t move.';
+    fire.textContent = 'Fire'; verdict.textContent = 'Reloading…';
     requestAnimationFrame(tick);
   } else if (!tried) {
     const t = now - start;
     tried = t >= OPEN && t <= CLOSE ? 'hit' : 'miss';
     bar.classList.add(tried);
-    verdict.textContent = tried === 'hit' ? 'Got it.' : t < OPEN ? 'Too early. Now you wait.' : 'Too late. Now you wait.';
+    verdict.textContent = tried === 'hit' ? 'Timed.' : t < OPEN ? 'Too early.' : 'Too late.';
   }
 }
 

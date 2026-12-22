@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>An untitled gothic action RPG by MacNamera</title>
-<meta name="description" content="A real-time action RPG set in the gothic 1890s, with fixed cameras, scarce ammunition and enemies you have to read. In development by MacNamera.">
-<meta property="og:title" content="An untitled gothic action RPG by MacNamera">
-<meta property="og:description" content="Fixed cameras, scarce ammunition and enemies you have to read. In development.">
+<title>Untitled Gothic RPG — MacNamera</title>
+<meta name="description" content="A real-time action RPG set in the 1890s, with fixed cameras, scarce ammunition, and deliberate combat. In development by MacNamera.">
+<meta property="og:title" content="Untitled Gothic RPG — MacNamera">
+<meta property="og:description" content="Fixed cameras, scarce ammunition, and real-time combat set in the 1890s. In development.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://macnamera.org/">
 <meta property="og:image" content="https://macnamera.org/assets/share.jpg">
@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<a class="skip" href="#fight">Skip to the game</a>
+<a class="skip" href="#fight">Skip to content</a>
 <header class="scene" id="scene">
   <div class="layers" aria-hidden="true">
     <img data-depth="0.02" src="assets/layer_0.webp" alt="">
@@ -28,96 +28,94 @@
     <img data-depth="1" class="tree" src="assets/tree.webp" alt="">
   </div>
   <div class="opening">
-    <h1>This game has no name yet</h1>
-    <p>It’s an action RPG set in the gothic 1890s, with fixed cameras, scarce ammunition and enemies you have to read. MacNamera is building it now.</p>
+    <h1>An untitled gothic RPG</h1>
+    <p>Set in the 1890s, fought in real time under fixed cameras, with little ammunition to spare. In development by MacNamera.</p>
   </div>
 </header>
 
 <main>
   <section class="fight" id="fight">
     <div class="prose">
-      <h2>You win by standing in the right place</h2>
-      <p>Fights run in real time. There are no turns, and nothing pauses so you can attack. Where you stand, how far away you are and when you fire decide who walks out.</p>
-      <p>Every enemy shows you its attack before it lands, and you answer by moving. Bullets go where you’re facing and stop at whatever they meet first, including the chimney you forgot was there.</p>
-      <p>The clock stops for one thing: choosing an ability. Casting it starts the clock again, and you’re rooted to the spot until it’s done.</p>
+      <h2>Position and timing</h2>
+      <p>Combat plays out in real time. Enemies telegraph their blows, and survival depends on distance, footing, and patience. Shots follow your aim strictly and catch on whatever stands in the line of fire.</p>
+      <p>Time halts only when you open your abilities; once chosen, a spell runs in real time and holds you in place until it finishes.</p>
     </div>
     <figure class="portrait">
-      <img src="assets/jonathan.webp" width="500" height="560" alt="Painted portrait of Jonathan, a dark-haired young man in a black coat, high white collar and cravat.">
-      <figcaption>Jonathan, the one you play</figcaption>
+      <img src="assets/jonathan.webp" width="500" height="560" alt="Portrait of Jonathan">
+      <figcaption>Jonathan</figcaption>
     </figure>
   </section>
 
   <section class="reload" aria-labelledby="reload-h">
     <div class="prose">
-      <h2 id="reload-h">Try the reload</h2>
-      <p>An empty gun leaves you standing still for 1.8 seconds. Fire again inside the marked window and you finish early. Miss it and you wait. You get one try.</p>
+      <h2 id="reload-h">Tactical reload</h2>
+      <p>An empty chamber leaves you stationary for 1.8 seconds. Fire again within the marked window to finish early.</p>
     </div>
     <div class="gun">
       <button type="button" id="fire">Reload</button>
       <div class="bar" aria-hidden="true"><i id="fill"></i><b></b></div>
-      <p id="verdict" role="status">20 rounds spent.</p>
+      <p id="verdict" role="status">Chamber empty.</p>
     </div>
   </section>
 
   <section class="kit">
     <div>
-      <h2>Three abilities</h2>
-      <p>Each one costs energy. You get it back from the enemies you kill, once the fight is over.</p>
+      <h2>Abilities</h2>
+      <p>Each draws on an energy pool replenished by defeated enemies once combat ends.</p>
       <dl>
-        <dt>Requiem</dt><dd>Hits everything in a ring around you, through walls and all.</dd>
-        <dt>Solace</dt><dd>Gives you health back. It takes twice as long to cast as Requiem.</dd>
-        <dt>Possess</dt><dd>Sends your soul into the enemy you’ve locked on to. You fight as them, with their attacks, and their friends turn on you. Your own body waits where you left it.</dd>
+        <dt>Requiem</dt><dd>Strikes everything in a ring around you, passing through walls and cover.</dd>
+        <dt>Solace</dt><dd>Restores health, taking twice as long to cast as Requiem.</dd>
+        <dt>Possess</dt><dd>Transfers your soul into a targeted enemy, letting you fight with their attacks while your own body stays behind. Their allies turn against you.</dd>
       </dl>
     </div>
     <div>
-      <h2>Three enemies</h2>
-      <p>Their names are placeholders. How they fight isn’t.</p>
+      <h2>Enemies</h2>
+      <p>Names are provisional.</p>
       <dl>
-        <dt>Stranger</dt><dd>Walks up, stops, and bites. It can’t turn once it starts, so get behind it.</dd>
-        <dt>Chaser</dt><dd>Follows you as it winds up, then charges in a straight line. Step aside and let it hit the wall.</dd>
-        <dt>Healer</dt><dd>Hides behind cover, leans out to shoot, and patches up the others. Any hit breaks its healing.</dd>
+        <dt>Stranger</dt><dd>Closes in and commits to a bite, unable to turn once the lunge begins.</dd>
+        <dt>Chaser</dt><dd>Tracks you during its wind-up, then charges in a straight line.</dd>
+        <dt>Healer</dt><dd>Fires from cover and mends its allies. Any hit breaks the heal.</dd>
       </dl>
     </div>
   </section>
 
   <section class="rooms">
     <div class="prose">
-      <h2>The first room, then and now</h2>
-      <p>Rooms are pictures rendered ahead of time, seen from fixed cameras, with 3D characters moving through them. This is the asylum yard as gray blocks, and again after it was built in Blender later the same month.</p>
+      <h2>The asylum yard</h2>
+      <p>Three-dimensional characters move through pre-rendered scenes seen from fixed cameras.</p>
     </div>
     <div class="compare" id="compare">
-      <img src="assets/yard-now.webp" width="1600" height="900" loading="lazy" alt="The asylum yard at night: a brick wall with lit windows, wet cobblestones, a stone chimney, a railing and crates.">
-      <img class="then" src="assets/yard-first.webp" width="1600" height="900" loading="lazy" alt="The same yard as flat, untextured blocks.">
-      <input type="range" min="0" max="100" value="42" aria-label="Slide between the first version of the yard and the current one">
+      <img src="assets/yard-now.webp" width="1600" height="900" loading="lazy" alt="Rendered asylum yard at night">
+      <img class="then" src="assets/yard-first.webp" width="1600" height="900" loading="lazy" alt="Early untextured blockout of the asylum yard">
+      <input type="range" min="0" max="100" value="42" aria-label="Compare blockout and finished render">
     </div>
-    <p class="ends"><span>First version</span><span>Now</span></p>
+    <p class="ends"><span>Blockout</span><span>Render</span></p>
   </section>
 
   <section class="progress">
-    <h2>What’s been built</h2>
-    <p>Each piece is made small, played, and kept only if it feels right.</p>
+    <h2>Progress</h2>
     <ol>
-      <li><time datetime="2026-10-04">October 4</time><span>The first playable fight: one room, one gun, one enemy</span></li>
-      <li><time datetime="2026-10-06">October 6</time><span>Enemies that warn you, then hit back</span></li>
-      <li><time datetime="2026-10-08">October 8</time><span>Abilities that cost energy, and fights against groups</span></li>
+      <li><time datetime="2026-10-04">October 4</time><span>First playable encounter</span></li>
+      <li><time datetime="2026-10-06">October 6</time><span>Telegraphed enemy attacks</span></li>
+      <li><time datetime="2026-10-08">October 8</time><span>Energy abilities and group encounters</span></li>
       <li><time datetime="2026-10-10">October 10</time><span>Controller support</span></li>
-      <li><time datetime="2026-10-22">October 22</time><span>Real character models in place of capsules</span></li>
-      <li><time datetime="2026-10-25">October 25</time><span>Rooms built in Blender, and tank controls</span></li>
+      <li><time datetime="2026-10-22">October 22</time><span>Character models replacing placeholders</span></li>
+      <li><time datetime="2026-10-25">October 25</time><span>Pre-rendered Blender rooms and tank controls</span></li>
       <li><time datetime="2026-11-01">November 1</time><span>The Healer</span></li>
       <li><time datetime="2026-11-11">November 11</time><span>Possession</span></li>
-      <li><time datetime="2026-11-16">November 16</time><span>An editor for visual effects</span></li>
-      <li class="next"><span>Next</span><span>A door</span></li>
+      <li><time datetime="2026-11-16">November 16</time><span>Visual effects editor</span></li>
+      <li class="next"><span>Next</span><span>Doors</span></li>
     </ol>
   </section>
 </main>
 
 <footer>
-  <img src="assets/cover.png" class="cover" loading="lazy" alt="The game’s title screen: an ornate book cover drawn in colored text characters, with a pale, red-eyed face under an arch and the words Press Start Button.">
+  <img src="assets/cover.png" class="cover" loading="lazy" alt="Text-mode title screen showing a pale face beneath an arch">
   <div class="credits">
-    <h2>There’s nothing to download yet</h2>
-    <p>This is the title screen the game opens on today. The rest is still being made.</p>
-    <p>Inspired by Parasite Eve II, and <cite>Dracula</cite> by Bram Stoker. This is an independent project with no connection to Square Enix.</p>
-    <p class="small">Made with raylib, Effigy and Moebius. Built with DINOv3. Built with Meta Llama 3. Animations from <a href="https://mesh2motion.org">Mesh2Motion</a>, CC0. Pixel font: Px437 IBM VGA 8x16 by VileR (<a href="https://int10h.org/oldschool-pc-fonts/">int10h.org</a>), <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Text font: Old Standard, SIL Open Font License.</p>
+    <h2>In development</h2>
+    <p>No public build is available yet.</p>
+    <p>Inspired by <cite>Parasite Eve II</cite> and Bram Stoker’s <cite>Dracula</cite>. Independent project; not affiliated with Square Enix.</p>
+    <p class="small">Built with raylib, Effigy, and Moebius. Built with DINOv3. Built with Meta Llama 3. Animations via <a href="https://mesh2motion.org">Mesh2Motion</a> (CC0). Display font: Px437 IBM VGA 8x16 by VileR (<a href="https://int10h.org/oldschool-pc-fonts/">int10h.org</a>), <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Body font: Old Standard (SIL Open Font License).</p>
     <p class="small">© 2026 MacNamera</p>
   </div>
 </footer>
