@@ -1,21 +1,8 @@
-@font-face{font-family:VGA;src:url(assets/Px437_IBM_VGA_8x16.ttf);font-display:swap}
-@font-face{font-family:"Old Standard";src:url(assets/old-standard-tt-latin-400-normal.woff2);font-display:swap}
-@font-face{font-family:"Old Standard";font-style:italic;src:url(assets/old-standard-tt-latin-400-italic.woff2);font-display:swap}
-@font-face{font-family:"Old Standard";font-weight:700;src:url(assets/old-standard-tt-latin-700-normal.woff2);font-display:swap}
-:root{--sky:#192733;--mist:#8fa6b8;--bone:#dfe6ea;--gilt:#ffff55;--bronze:#aa5500;--earth:#040406;--pad:clamp(1.25rem,6vw,6rem)}
-*{box-sizing:border-box}
-html{background:var(--earth);color-scheme:dark}
-body{margin:0;color:var(--bone);font:1.25rem/1.6 "Old Standard",Georgia,serif}
 h1,h2,.gun button,#verdict{font-family:VGA,monospace;font-weight:400}
 /* VGA glyphs are 16px tall; only whole multiples stay crisp */
 h1{font-size:32px;line-height:40px;margin:0 0 1rem;text-wrap:balance}
 h2{font-size:32px;line-height:36px;margin:0 0 1.25rem;color:var(--gilt);text-wrap:balance}
 p{margin:0 0 1.1em;max-width:34em;text-wrap:pretty}
-a{color:inherit;text-underline-offset:.2em}
-:focus-visible{outline:2px solid var(--gilt);outline-offset:4px}
-img{display:block;max-width:100%;height:auto}
-.skip{position:absolute;left:-999px;z-index:9;background:var(--earth);padding:.5rem 1rem}
-.skip:focus{left:1rem;top:1rem}
 
 .scene{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;background:var(--sky)}
 .layers img{position:absolute;inset:-4% -4% auto;width:108%;max-width:none;height:108%;object-fit:cover;object-position:22% 100%;will-change:transform}

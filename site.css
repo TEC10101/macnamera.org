@@ -1,0 +1,113 @@
+@font-face{font-family:VGA;src:url(assets/Px437_IBM_VGA_8x16.ttf);font-display:swap}
+@font-face{font-family:"Old Standard";src:url(assets/old-standard-tt-latin-400-normal.woff2);font-display:swap}
+@font-face{font-family:"Old Standard";font-style:italic;src:url(assets/old-standard-tt-latin-400-italic.woff2);font-display:swap}
+@font-face{font-family:"Old Standard";font-weight:700;src:url(assets/old-standard-tt-latin-700-normal.woff2);font-display:swap}
+
+:root{--sky:#192733;--mist:#8fa6b8;--bone:#dfe6ea;--gilt:#ffff55;--bronze:#aa5500;--earth:#040406;--line:#1d2a36;--pad:clamp(1.25rem,6vw,6rem)}
+*{box-sizing:border-box}
+html{background:var(--earth);color-scheme:dark}
+body{margin:0;color:var(--bone);font:1.25rem/1.6 "Old Standard",Georgia,serif}
+a{color:inherit;text-underline-offset:.2em}
+:focus-visible{outline:2px solid var(--gilt);outline-offset:4px}
+img{display:block;max-width:100%;height:auto}
+
+.skip{position:absolute;left:-999px;z-index:30;background:var(--earth);padding:.5rem 1rem}
+.skip:focus{left:1rem;top:1rem}
+
+.site-nav{
+  position:sticky;top:0;z-index:20;
+  display:flex;align-items:center;justify-content:space-between;gap:1rem 2rem;flex-wrap:wrap;
+  padding:0 var(--pad);min-height:3.25rem;
+  background:#040406d9;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+  font-family:VGA,monospace;font-size:16px;line-height:1;
+}
+body.overlay-nav .site-nav{
+  position:fixed;inset:0 0 auto;
+  background:#040406a8;border-bottom-color:#1d2a3688;
+}
+.site-nav a{text-decoration:none}
+.site-nav .brand{color:var(--bone);padding:.9rem 0;letter-spacing:.02em}
+.site-nav .brand:hover{color:var(--gilt)}
+.site-nav .tabs{display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap}
+.site-nav .tabs a{
+  position:relative;color:var(--mist);padding:1rem 0;
+  transition:color .15s ease;
+}
+.site-nav .tabs a:hover{color:var(--bone)}
+.site-nav .tabs a[aria-current="page"]{color:var(--gilt)}
+.site-nav .tabs a[aria-current="page"]::after{
+  content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--gilt);
+}
+
+/* Hub & project page shell (does not affect /gothic-rpg/) */
+body.hub{min-height:100svh;display:flex;flex-direction:column}
+body.hub h1,body.hub h2,.btn,.meta,.label{font-family:VGA,monospace;font-weight:400}
+body.hub h1{font-size:32px;line-height:40px;margin:0 0 1rem;text-wrap:balance}
+body.hub h2{font-size:24px;line-height:30px;margin:0 0 1.25rem;color:var(--gilt);text-wrap:balance}
+body.hub p{margin:0 0 1.1em;max-width:38em;text-wrap:pretty}
+
+.shell{width:100%;max-width:64rem;margin:0 auto;padding:clamp(3.5rem,9vw,6.5rem) var(--pad) clamp(4rem,9vw,6rem);flex:1}
+.intro{padding-bottom:clamp(2.5rem,6vw,4rem);border-bottom:1px solid var(--line)}
+.intro .lead{color:var(--mist);font-size:1.35rem;line-height:1.5;margin:0}
+.title-row{display:flex;align-items:center;gap:1.25rem;margin:0 0 1.25rem}
+.title-row h1{margin:0}
+.crest{width:56px;height:56px;flex:0 0 auto}
+
+.projects{list-style:none;margin:0;padding:0}
+.projects li{border-bottom:1px solid var(--line)}
+.project-row{
+  display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.45rem 2rem;align-items:baseline;
+  padding:clamp(1.6rem,4vw,2.4rem) 0;text-decoration:none;
+  transition:border-color .15s ease;
+}
+.project-row .name{
+  font-family:VGA,monospace;font-size:24px;line-height:32px;color:var(--bone);
+  transition:color .15s ease;
+}
+.project-row .meta{font-size:14px;line-height:20px;color:var(--mist);text-align:right;white-space:nowrap}
+.project-row .desc{grid-column:1 / -1;color:var(--mist);max-width:38em;margin:.2rem 0 0}
+.project-row:hover .name,.project-row:focus-visible .name{color:var(--gilt)}
+.project-row:hover .meta{color:var(--bone)}
+
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.75rem;margin-top:2rem}
+.btn{
+  display:inline-block;padding:16px 28px;
+  font-size:24px;line-height:1;letter-spacing:.02em;text-decoration:none;
+  background:var(--gilt);color:#000;border:0;border-radius:0;
+  transition:background .12s ease;
+}
+.btn:hover{background:#fff}
+.status{color:var(--mist);font-size:1rem;margin:0}
+
+.detail{padding-top:clamp(2.5rem,6vw,3.5rem)}
+.rows{list-style:none;margin:0;padding:0;max-width:44rem}
+.rows li{display:grid;grid-template-columns:8rem 1fr;gap:.5rem 1.25rem;padding:.65rem 0;border-bottom:1px solid #121b24}
+.rows li>:first-child{color:var(--mist);font-style:italic}
+.rows li:last-child{border-bottom:0}
+.defs{margin:0;max-width:46rem}
+.defs dt{font-weight:700;font-size:1.25rem;line-height:1.4;color:var(--bone)}
+.defs dd{margin:.15rem 0 1.5rem;color:var(--mist)}
+.defs dd:last-child{margin-bottom:0}
+.note{margin-top:2.25rem;color:var(--mist);font-size:1rem}
+
+.site-foot{
+  border-top:1px solid var(--line);
+  padding:2rem var(--pad);
+  display:flex;flex-wrap:wrap;justify-content:space-between;gap:.75rem 2rem;
+  font-size:.95rem;color:var(--mist);
+}
+.site-foot p{margin:0;max-width:none}
+
+@media(min-width:1100px){body.hub h1{font-size:48px;line-height:52px}}
+@media(max-width:640px){
+  body.hub{font-size:1.15rem}
+  .site-nav{padding:.6rem var(--pad);gap:.25rem 1.25rem}
+  .site-nav .brand{padding:.35rem 0}
+  .site-nav .tabs{gap:1rem}
+  .site-nav .tabs a{padding:.45rem 0;font-size:14px}
+  .project-row{grid-template-columns:1fr;gap:.25rem}
+  .project-row .meta{text-align:left}
+  .rows li{grid-template-columns:1fr;gap:0}
+  .crest{width:48px;height:48px}
+}

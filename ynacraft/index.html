@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YNACraft — MacNamera</title>
+<meta name="description" content="Budgetkit, a Rust desktop rebuild of YNAB 4 preserving native .ynab4 and .ydiff file compatibility.">
+<meta property="og:title" content="YNACraft — MacNamera">
+<meta property="og:description" content="Budgetkit, a Rust desktop rebuild of YNAB 4 with native file compatibility.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://macnamera.org/ynacraft/">
+<meta name="theme-color" content="#192733">
+<link rel="icon" href="/assets/icon.png">
+<link rel="preload" href="/assets/Px437_IBM_VGA_8x16.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="/site.css">
+</head>
+<body class="hub">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="site-nav" aria-label="Projects">
+  <a class="brand" href="/">MacNamera</a>
+  <div class="tabs">
+    <a href="/gothic-rpg/">Gothic RPG</a>
+    <a href="/iron-march/">Iron March</a>
+    <a href="/ynacraft/" aria-current="page">YNACraft</a>
+  </div>
+</nav>
+
+<main class="shell" id="main">
+  <header class="intro">
+    <h1>YNACraft</h1>
+    <p class="lead">Budgetkit — a Rust desktop rebuild of YNAB 4 (4.3.656).</p>
+    <p class="note">Built as a native replacement while keeping YNAB 4’s package format intact. Every save writes standard <code>.ydiff</code> change files and snapshots with version vectors and knowledge stamps, so budgets stay loadable and replayable in YNAB 4.</p>
+  </header>
+
+  <section class="detail" aria-labelledby="components-h">
+    <h2 id="components-h">Components</h2>
+    <dl class="defs">
+      <dt>budgetkit</dt>
+      <dd>Core library covering <code>.ynab4</code> packages, JSON and XML serialization, version-vector sync, scheduled transactions, Quick Budget, backups, and reconciliation.</dd>
+      <dt>budgetkit-cli</dt>
+      <dd>Command-line tool for inspecting and verifying budget packages by hand.</dd>
+      <dt>budgetkit-gui</dt>
+      <dd>Desktop interface for the budget screen, account registers with inline editing and splits, scheduled transactions, and spending reports.</dd>
+    </dl>
+    <p class="note">v0.3.1 · MIT · In active development. No public release yet.</p>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <p>© 2026 MacNamera</p>
+  <p>Display font: Px437 IBM VGA 8x16 by VileR (<a href="https://int10h.org/oldschool-pc-fonts/">int10h.org</a>), <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Body font: Old Standard (SIL Open Font License).</p>
+</footer>
+</body>
+</html>
