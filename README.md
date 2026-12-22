@@ -7,18 +7,18 @@ Static site for MacNamera’s projects — plain HTML, CSS, and JavaScript hoste
 - `/` — landing page and project index (`index.html`, `site.css`)
 - `/gothic-rpg/` — untitled gothic action RPG (`gothic-rpg/index.html`, `style.css`, `script.js`, `assets/`)
 - `/iron-march/` — project page for Last Stand: Iron March (`iron-march/index.html`)
-- `/iron-march/play/` — built browser game copied from `iron-march/dist/`
+- `/iron-march/play/` — released browser game published by Iron March’s deploy workflow
 - `/ynacraft/` — project page for YNACraft / Budgetkit (`ynacraft/index.html`)
 
 ## Updating Iron March
 
-From the `iron-march` checkout:
+Iron March’s deploy workflow updates `iron-march/play/` on `main` after the game passes its live check,
+including on rollback. It copies the released `web/` files without `.br` files and keeps the last public
+page’s assets for browsers that cache the page for ten minutes. No rebuild or manual copy is needed.
 
-```sh
-npm run build
-```
-
-Then replace `iron-march/play/` with the contents of `iron-march/dist/`.
+If publication fails, retry the workflow in `pages` mode to sync the running release and check the files
+served by Pages. On the game page, `__IRON_MARCH__.version` and `__IRON_MARCH__.commit` in the browser
+console identify the build.
 
 ## Font licenses
 
